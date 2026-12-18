@@ -9,51 +9,51 @@ import { ScrollRevealDirective } from './scroll-reveal';
   imports: [MatIconModule, ScrollRevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contact" class="py-16 sm:py-20 md:py-24 border-b border-slate-200/80 dark:border-white/[0.06] relative scroll-mt-20 transition-colors duration-300">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-        
+    <section
+      id="contact"
+      class="py-16 sm:py-20 md:py-24 scroll-mt-20"
+    >
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
         <!-- Section Header -->
-        <div appScrollReveal class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div class="flex items-center justify-center gap-2 text-xs font-mono text-sky-600 dark:text-sky-400 mb-2">
-            <span class="font-semibold uppercase tracking-wider">{{ i18n.t().contact.kicker }}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <div appScrollReveal class="max-w-2xl mb-12">
+          <p class="text-xs font-mono font-medium text-blue-600 dark:text-sky-400 mb-2">
+            {{ i18n.t().contact.kicker }}
+          </p>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
             {{ i18n.t().contact.title }}
           </h2>
-          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {{ i18n.t().contact.subtitle }}
           </p>
         </div>
 
-        <!-- Main Spotlight: Official Gmail Card -->
+        <!-- Primary Channel: Gmail + Resume Download -->
         <div
           appScrollReveal
-          [delay]="100"
-          class="rounded-2xl glass-card border border-slate-200/90 dark:border-white/[0.08] p-6 sm:p-8 md:p-10 shadow-sm hover:border-sky-500/40 dark:hover:border-sky-400/30 transition-all mb-6 sm:mb-8"
+          [delay]="60"
+          class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 mb-6"
         >
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            
             <div class="space-y-2">
-              <div class="flex items-center gap-2 text-xs font-mono text-sky-600 dark:text-sky-400">
-                <mat-icon class="text-sm leading-none">mail</mat-icon>
-                <span class="font-semibold uppercase tracking-wider">{{ i18n.t().contact.primaryEmail }}</span>
-              </div>
-              <div class="text-xl sm:text-2xl md:text-3xl font-bold font-mono text-slate-900 dark:text-white select-all break-all sm:break-normal tracking-tight">
+              <p class="text-xs font-mono font-medium text-blue-600 dark:text-sky-400">
+                {{ i18n.t().contact.primaryEmail }}
+              </p>
+              <div class="text-xl sm:text-2xl md:text-3xl font-bold font-mono tracking-tight text-zinc-950 dark:text-zinc-50 select-all break-all sm:break-normal">
                 {{ data.profile.email }}
               </div>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
                 {{ i18n.t().contact.availableNote }}
               </p>
             </div>
 
-            <!-- Action buttons -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto shrink-0">
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 (click)="copyEmail()"
-                class="px-5 py-3 min-h-[46px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-slate-200/90 dark:border-white/[0.08] text-slate-800 dark:text-white text-xs font-semibold font-mono transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-95"
+                class="px-4 py-2.5 min-h-[44px] rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <mat-icon class="text-sm leading-none text-sky-600 dark:text-sky-400">
+                <mat-icon class="text-sm leading-none text-blue-600 dark:text-sky-400">
                   {{ emailCopied() ? 'check' : 'content_copy' }}
                 </mat-icon>
                 <span>{{ emailCopied() ? i18n.t().contact.copied : i18n.t().contact.copyEmail }}</span>
@@ -61,72 +61,79 @@ import { ScrollRevealDirective } from './scroll-reveal';
 
               <a
                 [href]="'mailto:' + data.profile.email"
-                class="px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold font-mono shadow-md shadow-sky-600/20 transition-all flex items-center justify-center gap-2 text-center cursor-pointer active:scale-95"
+                class="px-5 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-zinc-950 text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap"
               >
-                <mat-icon class="text-sm leading-none">send</mat-icon>
+                <mat-icon class="text-sm leading-none">mail</mat-icon>
                 <span>{{ i18n.t().contact.openMail }}</span>
               </a>
-            </div>
 
+              <a
+                [href]="data.profile.cvUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs font-mono font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+              >
+                <mat-icon class="text-sm leading-none text-zinc-500 dark:text-zinc-400">description</mat-icon>
+                <span>{{ i18n.t().contact.downloadCv }}</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <!-- 2 Supporting Channels: GitHub & Facebook (ONLY GitHub, Gmail, Facebook) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-          
-          <!-- Channel 1: GitHub -->
+        <!-- Supporting Channels: GitHub & Facebook ONLY (Facebook displays clean name Cao Gia Hiếu) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <a
             appScrollReveal
-            [delay]="140"
+            [delay]="110"
             [href]="data.profile.github"
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 rounded-2xl glass-card border border-slate-200/90 dark:border-white/[0.08] shadow-xs hover:border-sky-500/50 dark:hover:border-sky-400/40 transition-all flex flex-col justify-between group min-h-[140px]"
+            class="p-6 rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col justify-between gap-5 group"
           >
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-600 dark:text-sky-400">
-                  <mat-icon class="text-base leading-none">code</mat-icon>
-                </div>
-                <mat-icon class="text-xs text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors leading-none">open_in_new</mat-icon>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-zinc-950 dark:text-zinc-50">GitHub</h3>
+                <mat-icon class="text-sm leading-none text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
+                  open_in_new
+                </mat-icon>
               </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">GitHub</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{{ i18n.t().contact.githubProfile }}</p>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {{ i18n.t().contact.githubDesc }}
+              </p>
             </div>
-            <div class="text-xs font-mono text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 pt-3 border-t border-slate-100 dark:border-white/[0.06] truncate">
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-xs font-mono text-zinc-800 dark:text-zinc-200 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors truncate">
               github.com/CaoGiaHieu-dev
             </div>
           </a>
 
-          <!-- Channel 2: Facebook (Display name: Cao Gia Hiếu) -->
           <a
             appScrollReveal
-            [delay]="180"
+            [delay]="150"
             [href]="data.profile.facebook"
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 rounded-2xl glass-card border border-slate-200/90 dark:border-white/[0.08] shadow-xs hover:border-sky-500/50 dark:hover:border-sky-400/40 transition-all flex flex-col justify-between group min-h-[140px]"
+            class="p-6 rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col justify-between gap-5 group"
           >
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <div class="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                  <mat-icon class="text-base leading-none">share</mat-icon>
-                </div>
-                <mat-icon class="text-xs text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors leading-none">open_in_new</mat-icon>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-zinc-950 dark:text-zinc-50">Facebook</h3>
+                <mat-icon class="text-sm leading-none text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
+                  open_in_new
+                </mat-icon>
               </div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Facebook</h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{{ i18n.t().contact.social }}</p>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {{ i18n.t().contact.facebookDesc }}
+              </p>
             </div>
-            <div class="text-xs font-mono text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 pt-3 border-t border-slate-100 dark:border-white/[0.06] truncate">
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 text-xs font-mono text-zinc-800 dark:text-zinc-200 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors truncate">
               Cao Gia Hiếu
             </div>
           </a>
-
         </div>
 
       </div>
     </section>
-  `
+  `,
 })
 export class Contact {
   readonly data = inject(PortfolioData);

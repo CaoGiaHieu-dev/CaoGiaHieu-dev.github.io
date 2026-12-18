@@ -14,80 +14,62 @@ import { Translation } from './translation';
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- Mobile Fixed Bottom Navigation Bar -->
     <nav
-      class="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-[#08090d]/95 backdrop-blur-2xl border-t border-slate-200/80 dark:border-white/[0.06] shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_30px_rgba(0,0,0,0.6)] pb-safe transition-colors duration-300"
+      class="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#fafafb]/95 dark:bg-[#09090b]/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 pb-safe"
       aria-label="Mobile Navigation"
     >
-      <div class="grid grid-cols-4 items-center h-16 px-1">
-        
-        <!-- Tab 1: Packages -->
+      <div class="grid grid-cols-5 items-center h-14 px-1">
         <a
-          href="#packages"
-          (click)="setActiveSection('packages')"
-          [class]="'flex flex-col items-center justify-center min-h-[48px] py-1 transition-colors group relative ' + tabClass('packages')"
+          href="#experience"
+          (click)="setActiveSection('experience')"
+          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('experience')"
         >
-          @if (activeSection() === 'packages') {
-            <span class="absolute top-1 w-6 h-0.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-          }
-          <mat-icon class="text-xl leading-none transition-transform group-active:scale-95">extension</mat-icon>
-          <span class="text-[10px] font-medium tracking-tight mt-1 truncate max-w-[70px]">
-            {{ i18n.t().nav.packages }}
-          </span>
+          <mat-icon class="text-lg leading-none">work_outline</mat-icon>
+          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.experience }}</span>
         </a>
 
-        <!-- Tab 2: Monorepo -->
         <a
-          href="#architecture"
-          (click)="setActiveSection('architecture')"
-          [class]="'flex flex-col items-center justify-center min-h-[48px] py-1 transition-colors group relative ' + tabClass('architecture')"
+          href="#projects"
+          (click)="setActiveSection('projects')"
+          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('projects')"
         >
-          @if (activeSection() === 'architecture') {
-            <span class="absolute top-1 w-6 h-0.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-          }
-          <mat-icon class="text-xl leading-none transition-transform group-active:scale-95">account_tree</mat-icon>
-          <span class="text-[10px] font-medium tracking-tight mt-1 truncate max-w-[70px]">
-            {{ i18n.t().nav.architecture }}
-          </span>
+          <mat-icon class="text-lg leading-none">apps</mat-icon>
+          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.projects }}</span>
         </a>
 
-        <!-- Tab 3: Contributions -->
         <a
-          href="#contributions"
-          (click)="setActiveSection('contributions')"
-          [class]="'flex flex-col items-center justify-center min-h-[48px] py-1 transition-colors group relative ' + tabClass('contributions')"
+          href="#opensource"
+          (click)="setActiveSection('opensource')"
+          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('opensource')"
         >
-          @if (activeSection() === 'contributions') {
-            <span class="absolute top-1 w-6 h-0.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-          }
-          <mat-icon class="text-xl leading-none transition-transform group-active:scale-95">commit</mat-icon>
-          <span class="text-[10px] font-medium tracking-tight mt-1 truncate max-w-[70px]">
-            {{ i18n.t().nav.contributions }}
-          </span>
+          <mat-icon class="text-lg leading-none">code</mat-icon>
+          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.openSource }}</span>
         </a>
 
-        <!-- Tab 4: Contact -->
+        <a
+          href="#skills"
+          (click)="setActiveSection('skills')"
+          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('skills')"
+        >
+          <mat-icon class="text-lg leading-none">tune</mat-icon>
+          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.skills }}</span>
+        </a>
+
         <a
           href="#contact"
           (click)="setActiveSection('contact')"
-          [class]="'flex flex-col items-center justify-center min-h-[48px] py-1 transition-colors group relative ' + tabClass('contact')"
+          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('contact')"
         >
-          @if (activeSection() === 'contact') {
-            <span class="absolute top-1 w-6 h-0.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-          }
-          <mat-icon class="text-xl leading-none transition-transform group-active:scale-95">mail</mat-icon>
-          <span class="text-[10px] font-medium tracking-tight mt-1 truncate max-w-[70px]">
-            {{ i18n.t().nav.contact }}
-          </span>
+          <mat-icon class="text-lg leading-none">mail_outline</mat-icon>
+          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.contact }}</span>
         </a>
-
       </div>
     </nav>
-  `
+  `,
 })
 export class MobileNav implements OnDestroy {
   readonly i18n = inject(Translation);
-  readonly activeSection = signal<string>('packages');
+  readonly activeSection = signal<string>('experience');
 
   private observer: IntersectionObserver | null = null;
 
@@ -101,19 +83,25 @@ export class MobileNav implements OnDestroy {
     this.activeSection.set(section);
   }
 
+  tabClass(section: string): string {
+    return this.activeSection() === section
+      ? 'text-blue-600 dark:text-sky-400 font-semibold'
+      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 font-medium';
+  }
+
   private initScrollSpy(): void {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
 
-    const sectionIds = ['packages', 'architecture', 'contributions', 'contact'];
+    const sectionIds = ['experience', 'projects', 'opensource', 'skills', 'contact'];
     const elements = sectionIds
-      .map(id => document.getElementById(id))
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
 
     this.observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             this.activeSection.set(entry.target.id);
           }
@@ -125,18 +113,12 @@ export class MobileNav implements OnDestroy {
       }
     );
 
-    elements.forEach(el => this.observer?.observe(el));
+    elements.forEach((el) => this.observer?.observe(el));
   }
 
   ngOnDestroy(): void {
     if (this.observer) {
       this.observer.disconnect();
     }
-  }
-
-  tabClass(section: string): string {
-    return this.activeSection() === section
-      ? 'text-sky-600 dark:text-sky-400 font-semibold'
-      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium';
   }
 }

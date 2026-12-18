@@ -16,129 +16,112 @@ import { Theme } from './theme';
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-2xl bg-white/75 dark:bg-[#08090d]/80 border-b border-slate-200/80 dark:border-white/[0.06] transition-colors duration-300">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6 md:gap-8">
-        
-        <!-- Zone 1: Brand Wordmark & Active Status Radar -->
-        <a href="#" class="flex items-center gap-3 whitespace-nowrap shrink-0 group min-h-[44px]">
-          <div class="relative">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white text-xs font-mono shadow-sm group-hover:scale-105 transition-transform duration-200">
-              GH
-            </div>
-            <!-- Radar ping dot indicating active availability -->
-            <span class="absolute -top-1 -right-1 flex h-3 w-3">
-              <span class="radar-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white dark:border-[#08090d]"></span>
-            </span>
-          </div>
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#fafafb]/90 dark:bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 md:gap-8">
 
-          <div class="flex flex-col">
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors leading-tight">
-                {{ data.profile.name }}
-              </span>
-              <span class="hidden lg:inline-flex items-center text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-medium">
-                Verified
-              </span>
-            </div>
-            <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-tight">
-              {{ data.profile.title }}
-            </span>
-          </div>
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a
+          href="#"
+          class="text-base font-bold tracking-tight text-zinc-950 dark:text-zinc-50 hover:text-blue-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+        >
+          {{ data.profile.name }}
         </a>
 
-        <!-- Zone 2: Navigation Links -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-mono whitespace-nowrap">
+        <!-- Zone 2: Clean Single-Line Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm whitespace-nowrap" aria-label="Primary">
           <a
-            href="#packages"
-            [class]="'transition-colors py-2 px-1 relative ' + navLinkClass('packages')"
+            href="#experience"
+            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('experience')"
           >
-            {{ i18n.t().nav.packages }}
-            @if (activeSection() === 'packages') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500 dark:bg-sky-400 rounded-full"></span>
+            {{ i18n.t().nav.experience }}
+            @if (activeSection() === 'experience') {
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-sky-400"></span>
             }
           </a>
           <a
-            href="#architecture"
-            [class]="'transition-colors py-2 px-1 relative ' + navLinkClass('architecture')"
+            href="#projects"
+            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('projects')"
           >
-            {{ i18n.t().nav.architecture }}
-            @if (activeSection() === 'architecture') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500 dark:bg-sky-400 rounded-full"></span>
+            {{ i18n.t().nav.projects }}
+            @if (activeSection() === 'projects') {
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-sky-400"></span>
             }
           </a>
           <a
-            href="#contributions"
-            [class]="'transition-colors py-2 px-1 relative ' + navLinkClass('contributions')"
+            href="#opensource"
+            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('opensource')"
           >
-            {{ i18n.t().nav.contributions }}
-            @if (activeSection() === 'contributions') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500 dark:bg-sky-400 rounded-full"></span>
+            {{ i18n.t().nav.openSource }}
+            @if (activeSection() === 'opensource') {
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-sky-400"></span>
+            }
+          </a>
+          <a
+            href="#skills"
+            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('skills')"
+          >
+            {{ i18n.t().nav.skills }}
+            @if (activeSection() === 'skills') {
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-sky-400"></span>
             }
           </a>
           <a
             href="#contact"
-            [class]="'transition-colors py-2 px-1 relative ' + navLinkClass('contact')"
+            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('contact')"
           >
             {{ i18n.t().nav.contact }}
             @if (activeSection() === 'contact') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500 dark:bg-sky-400 rounded-full"></span>
+              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 dark:bg-sky-400"></span>
             }
           </a>
         </nav>
 
-        <!-- Zone 3: Actions (Theme Toggle, Language Switcher, GitHub) -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          
-          <!-- Theme Toggle with micro-interaction -->
+        <!-- Zone 3: Theme, Language & Primary Resume Action -->
+        <div class="flex items-center gap-2 shrink-0">
           <button
             type="button"
             (click)="theme.toggle()"
             [title]="theme.isDark() ? i18n.t().theme.switchToLight : i18n.t().theme.switchToDark"
-            class="h-9 w-9 sm:h-8 sm:w-8 rounded-xl flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer shrink-0 shadow-xs active:scale-95"
             [attr.aria-label]="theme.isDark() ? i18n.t().theme.switchToLight : i18n.t().theme.switchToDark"
+            class="h-9 w-9 rounded-lg flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
           >
             @if (theme.isDark()) {
-              <mat-icon class="text-base text-amber-400 leading-none">light_mode</mat-icon>
+              <mat-icon class="text-lg leading-none text-amber-400">light_mode</mat-icon>
             } @else {
-              <mat-icon class="text-base text-sky-600 leading-none">dark_mode</mat-icon>
+              <mat-icon class="text-lg leading-none text-zinc-700">dark_mode</mat-icon>
             }
           </button>
 
-          <!-- Language Switcher -->
           <button
             type="button"
             (click)="toggleLanguage()"
-            class="h-9 sm:h-8 px-2.5 rounded-xl flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-mono font-medium transition-all cursor-pointer shrink-0 shadow-xs active:scale-95"
             [title]="i18n.lang() === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
             [attr.aria-label]="i18n.lang() === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
+            class="h-9 px-2.5 rounded-lg text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <mat-icon class="text-xs text-slate-500 dark:text-slate-400 leading-none">translate</mat-icon>
-            <span class="font-bold tracking-wider">{{ i18n.lang().toUpperCase() }}</span>
+            {{ i18n.lang().toUpperCase() }}
           </button>
 
-          <!-- GitHub Direct Link -->
           <a
-            [href]="data.profile.github"
+            [href]="data.profile.cvUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-transparent dark:border-white/[0.08] text-white text-xs font-mono transition-all shadow-xs cursor-pointer active:scale-95"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg bg-zinc-950 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            <mat-icon class="text-xs leading-none text-sky-400">code</mat-icon>
-            <span>GitHub</span>
+            <mat-icon class="text-sm leading-none">description</mat-icon>
+            <span>{{ i18n.t().nav.downloadCv }}</span>
           </a>
-
         </div>
 
       </div>
     </header>
-  `
+  `,
 })
 export class Header implements OnDestroy {
   readonly data = inject(PortfolioData);
   readonly i18n = inject(Translation);
   readonly theme = inject(Theme);
-  readonly activeSection = signal<string>('packages');
+  readonly activeSection = signal<string>('experience');
 
   private observer: IntersectionObserver | null = null;
 
@@ -153,19 +136,25 @@ export class Header implements OnDestroy {
     this.i18n.setLang(nextLang);
   }
 
+  navLinkClass(section: string): string {
+    return this.activeSection() === section
+      ? 'text-zinc-950 dark:text-zinc-50 font-semibold'
+      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 font-medium';
+  }
+
   private initScrollSpy(): void {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
 
-    const sectionIds = ['packages', 'architecture', 'contributions', 'contact'];
+    const sectionIds = ['experience', 'projects', 'opensource', 'skills', 'contact'];
     const elements = sectionIds
-      .map(id => document.getElementById(id))
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
 
     this.observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             this.activeSection.set(entry.target.id);
           }
@@ -177,18 +166,12 @@ export class Header implements OnDestroy {
       }
     );
 
-    elements.forEach(el => this.observer?.observe(el));
+    elements.forEach((el) => this.observer?.observe(el));
   }
 
   ngOnDestroy(): void {
     if (this.observer) {
       this.observer.disconnect();
     }
-  }
-
-  navLinkClass(section: string): string {
-    return this.activeSection() === section
-      ? 'text-sky-600 dark:text-sky-400 font-semibold'
-      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium';
   }
 }
