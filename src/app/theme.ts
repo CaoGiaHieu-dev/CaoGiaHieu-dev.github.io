@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, effect, signal } from '@angular/core';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -6,70 +6,70 @@ export type ThemeMode = 'dark' | 'light';
   providedIn: 'root',
 })
 export class Theme {
-  readonly mode = signal<ThemeMode>('dark');
+  private readonly storageKey = 'portfolio-theme';
+  readonly mode = signal<ThemeMode>(this.getInitialTheme());
   readonly isDark = computed(() => this.mode() === 'dark');
   readonly isLight = computed(() => this.mode() === 'light');
 
   constructor() {
-    this.initTheme();
-  }
-
-  private initTheme(): void {
-    if (typeof window === 'undefined') return;
-
-    try {
-      const stored = localStorage.getItem('portfolio-theme') as ThemeMode | null;
-      if (stored === 'light' || stored === 'dark') {
-        this.applyTheme(stored);
-        return;
-      }
-
-      // Check system preference if no stored user preference
-      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      const initialMode: ThemeMode = prefersLight ? 'light' : 'dark';
-      this.applyTheme(initialMode);
-    } catch {
-      this.applyTheme('dark');
-    }
+    effect(() => {
+      this.applyTheme(this.mode());
+    });
   }
 
   toggle(): void {
-    const next = this.mode() === 'dark' ? 'light' : 'dark';
-    this.setTheme(next);
+    this.setTheme(this.mode() === 'dark' ? 'light' : 'dark');
   }
 
-  setTheme(newTheme: ThemeMode): void {
-    this.applyTheme(newTheme);
+  setTheme(mode: ThemeMode): void {
+    this.mode.set(mode);
     if (typeof localStorage !== 'undefined') {
       try {
-        localStorage.setItem('portfolio-theme', newTheme);
+        localStorage.setItem(this.storageKey, mode);
       } catch {
-        // Storage might be blocked or full in private mode
+        // Ignore storage errors
       }
     }
   }
 
-  private applyTheme(newTheme: ThemeMode): void {
-    this.mode.set(newTheme);
+  private getInitialTheme(): ThemeMode {
     if (typeof document !== 'undefined') {
       const root = document.documentElement;
-      if (newTheme === 'dark') {
-        root.classList.add('dark');
-        root.classList.remove('light');
-        root.setAttribute('data-theme', 'dark');
-        root.style.colorScheme = 'dark';
-      } else {
-        root.classList.add('light');
-        root.classList.remove('dark');
-        root.setAttribute('data-theme', 'light');
-        root.style.colorScheme = 'light';
+      if (root.classList.contains('light') || root.getAttribute('data-theme') === 'light') {
+        return 'light';
       }
+      if (root.classList.contains('dark') || root.getAttribute('data-theme') === 'dark') {
+        return 'dark';
+      }
+    }
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const stored = localStorage.getItem(this.storageKey);
+        if (stored === 'light' || stored === 'dark') {
+          return stored;
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    return 'dark';
+  }
 
-      // Dynamically update mobile browser chrome/status bar color
-      const metaTheme = document.getElementById('theme-color-meta');
-      if (metaTheme) {
-        metaTheme.setAttribute('content', newTheme === 'dark' ? '#09090b' : '#fafafb');
-      }
+  private applyTheme(mode: ThemeMode): void {
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    if (mode === 'dark') {
+      root.classList.add('dark');
+      root.classList.remove('light');
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
+      root.setAttribute('data-theme', 'light');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', mode === 'dark' ? '#0c0c0e' : '#f6f5f0');
     }
   }
 }

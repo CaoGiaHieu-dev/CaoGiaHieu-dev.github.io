@@ -15,53 +15,48 @@ import { Translation } from './translation';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nav
-      class="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#fafafb]/95 dark:bg-[#09090b]/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 pb-safe"
+      class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#f6f5f0]/95 dark:bg-[#0c0c0e]/95 backdrop-blur-lg border-t border-stone-300/90 dark:border-zinc-800 pb-safe"
       aria-label="Mobile Navigation"
     >
-      <div class="grid grid-cols-5 items-center h-14 px-1">
+      <div class="grid grid-cols-5 h-14 max-w-md mx-auto">
+        <a
+          href="#skills"
+          [class]="'flex flex-col items-center justify-center gap-0.5 transition-colors ' + tabClass('skills')"
+        >
+          <mat-icon class="text-[20px] leading-none">tune</mat-icon>
+          <span class="text-[10px] font-medium truncate max-w-[60px]">{{ i18n.t().nav.skills }}</span>
+        </a>
+
         <a
           href="#experience"
-          (click)="setActiveSection('experience')"
-          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('experience')"
+          [class]="'flex flex-col items-center justify-center gap-0.5 transition-colors ' + tabClass('experience')"
         >
-          <mat-icon class="text-lg leading-none">work_outline</mat-icon>
-          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.experience }}</span>
+          <mat-icon class="text-[20px] leading-none">work_outline</mat-icon>
+          <span class="text-[10px] font-medium truncate max-w-[60px]">{{ i18n.t().nav.experience }}</span>
         </a>
 
         <a
           href="#projects"
-          (click)="setActiveSection('projects')"
-          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('projects')"
+          [class]="'flex flex-col items-center justify-center gap-0.5 transition-colors ' + tabClass('projects')"
         >
-          <mat-icon class="text-lg leading-none">apps</mat-icon>
-          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.projects }}</span>
+          <mat-icon class="text-[20px] leading-none">apps</mat-icon>
+          <span class="text-[10px] font-medium truncate max-w-[60px]">{{ i18n.t().nav.projects }}</span>
         </a>
 
         <a
           href="#opensource"
-          (click)="setActiveSection('opensource')"
-          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('opensource')"
+          [class]="'flex flex-col items-center justify-center gap-0.5 transition-colors ' + tabClass('opensource')"
         >
-          <mat-icon class="text-lg leading-none">code</mat-icon>
-          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.openSource }}</span>
-        </a>
-
-        <a
-          href="#skills"
-          (click)="setActiveSection('skills')"
-          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('skills')"
-        >
-          <mat-icon class="text-lg leading-none">tune</mat-icon>
-          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.skills }}</span>
+          <mat-icon class="text-[20px] leading-none">code</mat-icon>
+          <span class="text-[10px] font-medium truncate max-w-[60px]">{{ i18n.t().nav.openSource }}</span>
         </a>
 
         <a
           href="#contact"
-          (click)="setActiveSection('contact')"
-          [class]="'flex flex-col items-center justify-center min-h-[44px] transition-colors ' + tabClass('contact')"
+          [class]="'flex flex-col items-center justify-center gap-0.5 transition-colors ' + tabClass('contact')"
         >
-          <mat-icon class="text-lg leading-none">mail_outline</mat-icon>
-          <span class="text-[10px] mt-0.5 truncate max-w-[64px]">{{ i18n.t().nav.contact }}</span>
+          <mat-icon class="text-[20px] leading-none">mail_outline</mat-icon>
+          <span class="text-[10px] font-medium truncate max-w-[60px]">{{ i18n.t().nav.contact }}</span>
         </a>
       </div>
     </nav>
@@ -69,8 +64,7 @@ import { Translation } from './translation';
 })
 export class MobileNav implements OnDestroy {
   readonly i18n = inject(Translation);
-  readonly activeSection = signal<string>('experience');
-
+  readonly activeSection = signal<string>('skills');
   private observer: IntersectionObserver | null = null;
 
   constructor() {
@@ -79,20 +73,16 @@ export class MobileNav implements OnDestroy {
     });
   }
 
-  setActiveSection(section: string): void {
-    this.activeSection.set(section);
-  }
-
   tabClass(section: string): string {
     return this.activeSection() === section
-      ? 'text-blue-600 dark:text-sky-400 font-semibold'
-      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 font-medium';
+      ? 'text-blue-700 dark:text-sky-400 font-semibold'
+      : 'text-stone-500 dark:text-zinc-400';
   }
 
   private initScrollSpy(): void {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
 
-    const sectionIds = ['experience', 'projects', 'opensource', 'skills', 'contact'];
+    const sectionIds = ['skills', 'experience', 'projects', 'opensource', 'contact'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -108,7 +98,7 @@ export class MobileNav implements OnDestroy {
         });
       },
       {
-        rootMargin: '-30% 0px -50% 0px',
+        rootMargin: '-25% 0px -55% 0px',
         threshold: 0,
       }
     );
