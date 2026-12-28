@@ -1,28 +1,30 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Chips } from './chips';
 import { ClientProject } from './portfolio-data';
 import { Translation } from './translation';
 
-/** One project or job from the CV: name and dates on the left, what was done on the right. */
+/** One project or job from the CV: dates on the left; name, work done and stack on the right. */
 @Component({
   selector: 'app-project-entry',
+  imports: [Chips],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let p = project();
     <article class="entry" [id]="p.id">
+      <p class="when">{{ t(p.period) }}</p>
       <div>
-        <h3>{{ t(p.name) }}</h3>
-        @if (p.tag; as tag) {
-          <p>{{ t(tag) }}</p>
-        }
-        <p class="muted">{{ t(p.period) }}</p>
-      </div>
-      <div>
+        <h3>
+          {{ t(p.name) }}
+          @if (p.tag; as tag) {
+            <span>{{ t(tag) }}</span>
+          }
+        </h3>
         <ul class="points">
           @for (point of p.points; track $index) {
             <li>{{ t(point) }}</li>
           }
         </ul>
-        <p class="stack">{{ p.stack }}</p>
+        <app-chips [items]="p.stack" />
       </div>
     </article>
   `,

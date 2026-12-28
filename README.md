@@ -22,8 +22,9 @@ npm run build    # dist/caogiahieu-dev-portfolio/browser
 
 | File trong `src/app` | Phần trên trang |
 | --- | --- |
-| `hero.ts`, `wallet-race.ts` | Giới thiệu và mô phỏng thời gian tải ví |
-| `experience.ts`, `timeline.ts` | Kinh nghiệm và biểu đồ thời gian |
+| `header.ts` | Cột trái: tên, menu, nút CV, ngôn ngữ, sáng/tối |
+| `about.ts` | Giới thiệu và các con số chính |
+| `experience.ts`, `project-entry.ts`, `chips.ts` | Kinh nghiệm |
 | `projects.ts` | Dự án cá nhân và freelance |
 | `open-source.ts` | Package và PR đã merge |
 | `skills.ts`, `contact.ts` | Kỹ năng, học vấn, liên hệ |

@@ -15,23 +15,11 @@ export interface Highlight {
 export interface ClientProject {
   id: string;
   name: Text;
+  /** Role or kind of project, shown after the name. */
   tag?: Text;
   period: Text;
   stack: string;
   points: Text[];
-}
-
-export interface TimelineRow {
-  name: Text;
-  /** Fragment of the entry this row links to. */
-  target: string;
-  kind: 'job' | 'client' | 'freelance';
-  /** Year and month, 1-based. */
-  from: [number, number];
-  /** Last month included; omitted when still running. */
-  to?: [number, number];
-  /** The CV gives only the year, so the start is drawn faded. */
-  fuzzyStart?: boolean;
 }
 
 export const PROFILE = {
@@ -52,6 +40,31 @@ export const PROFILE = {
   },
 };
 
+export const KEY_FIGURES: { value: Text; label: Localized }[] = [
+  {
+    value: '>10s → ~3s',
+    label: { vi: 'thời gian tải dữ liệu ví tại NextSoft', en: 'wallet data loading at NextSoft' },
+  },
+  {
+    value: '90%+',
+    label: { vi: 'code dùng chung trên 4 nền tảng ở Sayyo', en: 'code shared across 4 platforms in Sayyo' },
+  },
+  {
+    value: '1.9k+',
+    label: {
+      vi: 'lượt tải http_security_pinning mỗi tháng',
+      en: 'monthly downloads of http_security_pinning',
+    },
+  },
+  {
+    value: { vi: '3 PR', en: '3 PRs' },
+    label: {
+      vi: 'đã merge vào flutter/packages của Google',
+      en: "merged into Google's flutter/packages",
+    },
+  },
+];
+
 export const CURRENT_JOB = {
   id: 'nextsoft',
   role: 'Flutter Developer',
@@ -59,11 +72,14 @@ export const CURRENT_JOB = {
   period: { vi: '04/2026 – nay', en: '04/2026 – Present' },
   stack:
     'Flutter, Dart, BLoC, Freezed, GetIt/Injectable, GoRouter, ObjectBox, gRPC/Protobuf, Li.Fi, AEON Pay',
-  heading: {
-    vi: 'Đang xây ví crypto bên trong một ứng dụng chat',
-    en: 'Now building the crypto wallet inside a chat app',
-  },
   highlights: [
+    {
+      title: { vi: 'Tải ví nhanh hơn khoảng 70%', en: 'Wallet loading cut by about 70%' },
+      body: {
+        vi: 'Giảm thời gian tải dữ liệu ví từ hơn 10 giây xuống khoảng 3 giây. Khi nhập ví nhiều tài khoản, tài khoản đầu tiên mở ngay, phần còn lại khôi phục ở chế độ nền.',
+        en: 'Reduced wallet data loading from >10s to ~3s. Multi-account wallet import now opens the first account immediately and restores the rest in the background.',
+      },
+    },
     {
       title: { vi: 'Thanh toán QR với AEON Pay', en: 'AEON Pay QR payments' },
       body: {
@@ -106,13 +122,6 @@ export const CURRENT_JOB = {
         en: 'Developed account sign-in, deposits, positions, open orders, and sell/redeem/merge.',
       },
     },
-    {
-      title: { vi: 'Tải ví nhanh hơn khoảng 70%', en: 'Wallet loading cut by about 70%' },
-      body: {
-        vi: 'Giảm thời gian tải dữ liệu ví từ hơn 10 giây xuống khoảng 3 giây. Khi nhập ví nhiều tài khoản, tài khoản đầu tiên mở ngay, phần còn lại khôi phục ở chế độ nền.',
-        en: 'Reduced wallet data loading from >10s to ~3s. Multi-account wallet import now opens the first account immediately and restores the rest in the background.',
-      },
-    },
   ] satisfies Highlight[],
 };
 
@@ -150,18 +159,6 @@ export const GMO = {
       ],
     },
     {
-      id: 'sport-news',
-      name: 'Sport News',
-      period: '12/2025 – 04/2026',
-      stack: 'Flutter, Google Cast',
-      points: [
-        {
-          vi: 'Bảo trì ứng dụng và xây tính năng phát video lên smart TV qua Google Cast, trong đó có một bản sửa lỗi đã được merge vào flutter_google_cast.',
-          en: 'Maintained the mobile app and built Google Cast video streaming to smart TVs, including an upstream fix merged into flutter_google_cast.',
-        },
-      ],
-    },
-    {
       id: 'cansuke',
       name: 'Cansuke',
       period: '06/2025 – 11/2025',
@@ -191,6 +188,21 @@ export const GMO = {
         {
           vi: 'Tích hợp biểu đồ TradingView nhiều khung thời gian cùng các chỉ báo kỹ thuật để phân tích thị trường trực tiếp.',
           en: 'Integrated TradingView charts with multiple timeframes and technical indicators for live market analysis.',
+        },
+      ],
+    },
+  ] satisfies ClientProject[],
+  /** Shown folded, to keep the page to its highlights. */
+  moreProjects: [
+    {
+      id: 'sport-news',
+      name: 'Sport News',
+      period: '12/2025 – 04/2026',
+      stack: 'Flutter, Google Cast',
+      points: [
+        {
+          vi: 'Bảo trì ứng dụng và xây tính năng phát video lên smart TV qua Google Cast, trong đó có một bản sửa lỗi đã được merge vào flutter_google_cast.',
+          en: 'Maintained the mobile app and built Google Cast video streaming to smart TVs, including an upstream fix merged into flutter_google_cast.',
         },
       ],
     },
@@ -288,8 +300,8 @@ export const FREELANCE: ClientProject[] = [
     stack: 'Flutter (iOS, Android, Web, Desktop), Dart, Clean Architecture',
     points: [
       {
-        vi: 'Thiết kế kiến trúc hệ sinh thái tuyển dụng trên 4 nền tảng (ứng dụng cho ứng viên và nhà tuyển dụng) thuần Flutter, với cache offline-first.',
-        en: 'Architected a 4-platform recruitment ecosystem (Job Seeker & Recruiter apps) in pure Flutter with offline-first caching.',
+        vi: 'Thiết kế kiến trúc hệ sinh thái tuyển dụng trên 4 nền tảng (ứng dụng cho ứng viên và nhà tuyển dụng) thuần Flutter, hơn 90% code dùng chung và cache offline-first.',
+        en: 'Architected a 4-platform recruitment ecosystem (Job Seeker & Recruiter apps) in pure Flutter with 90%+ shared codebase and offline-first caching.',
       },
       {
         vi: 'Quản lý build flavor, phát hành đa môi trường và tuân thủ App Store / Google Play đến khi bàn giao (03/2026), sau đó tiếp tục hỗ trợ tính năng theo yêu cầu.',
@@ -321,22 +333,6 @@ export const FREELANCE: ClientProject[] = [
       },
     ],
   },
-];
-
-export const TIMELINE: TimelineRow[] = [
-  { name: 'NextSoft', target: 'nextsoft', kind: 'job', from: [2026, 4] },
-  { name: 'GMO-Z.com RUNSYSTEM', target: 'gmo', kind: 'job', from: [2021, 6], to: [2026, 4] },
-  { name: 'eKYC System', target: 'ekyc', kind: 'client', from: [2021, 6], to: [2026, 4] },
-  { name: 'Sport News', target: 'sport-news', kind: 'client', from: [2025, 12], to: [2026, 4] },
-  { name: 'Cansuke', target: 'cansuke', kind: 'client', from: [2025, 6], to: [2025, 11] },
-  { name: 'Module CMS', target: 'module-cms', kind: 'client', from: [2024, 10], to: [2025, 1] },
-  { name: 'Z.COM EX', target: 'zcom-ex', kind: 'client', from: [2023, 2], to: [2024, 4] },
-  { name: 'SMART OCR', target: 'smart-ocr', kind: 'client', from: [2021, 6], to: [2022, 2] },
-  { name: 'CHIIKIPAY', target: 'chiikipay', kind: 'client', from: [2021, 8], to: [2021, 10] },
-  { name: 'Danh Tướng Tam Quốc', target: 'danh-tuong-tam-quoc', kind: 'freelance', from: [2026, 1], fuzzyStart: true },
-  { name: 'Sayyo', target: 'sayyo', kind: 'freelance', from: [2024, 4], to: [2026, 3] },
-  { name: 'StarCheckin', target: 'starcheckin', kind: 'freelance', from: [2024, 12], to: [2025, 4] },
-  { name: 'VISION20', target: 'vision20', kind: 'freelance', from: [2022, 6], to: [2022, 12] },
 ];
 
 export const PACKAGES = [

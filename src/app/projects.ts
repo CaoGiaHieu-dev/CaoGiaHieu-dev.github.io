@@ -8,47 +8,28 @@ import { Translation } from './translation';
   imports: [ProjectEntry],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div id="projects">
-      <section class="game band" [id]="game.id">
-        <a [href]="game.url" target="_blank" rel="noopener">
-          <img
-            [src]="game.image"
-            width="1600"
-            height="950"
-            loading="lazy"
-            [alt]="t(game.imageAlt)"
-          />
-        </a>
+    <section id="projects">
+      <h2>{{ t({ vi: 'Dự án cá nhân và freelance', en: 'Personal and freelance projects' }) }}</h2>
+      <a class="feature" [id]="game.id" [href]="game.url" target="_blank" rel="noopener">
+        <img
+          [src]="game.image"
+          width="1600"
+          height="950"
+          loading="lazy"
+          [alt]="t(game.imageAlt)"
+        />
         <div>
-          <h2>{{ game.name }}</h2>
-          <p class="when">{{ t(game.period) }}</p>
+          <h3>
+            {{ game.name }} <span>{{ t(game.period) }}</span>
+          </h3>
           <p>{{ t(game.body) }}</p>
-          <p>
-            <a class="button" [href]="game.url" target="_blank" rel="noopener">{{
-              t({ vi: 'Chơi tại ', en: 'Play at ' }) + game.host
-            }}</a>
-          </p>
+          <p class="go">{{ game.host }} <i aria-hidden="true">↗</i></p>
         </div>
-      </section>
-
-      <section class="band">
-        <header class="split">
-          <h2>{{ t({ vi: 'Dự án freelance', en: 'Freelance projects' }) }}</h2>
-          <p class="figure">
-            <b>90%+</b>
-            {{
-              t({
-                vi: 'code dùng chung giữa iOS, Android, Web và Desktop ở Sayyo',
-                en: 'of the codebase shared across iOS, Android, Web and Desktop in Sayyo',
-              })
-            }}
-          </p>
-        </header>
-        @for (project of freelance; track project.id) {
-          <app-project-entry [project]="project" />
-        }
-      </section>
-    </div>
+      </a>
+      @for (project of freelance; track project.id) {
+        <app-project-entry [project]="project" />
+      }
+    </section>
   `,
 })
 export class Projects {

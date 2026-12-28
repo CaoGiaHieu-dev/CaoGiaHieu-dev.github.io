@@ -11,6 +11,7 @@ import { Theme } from './theme';
 import { Translation } from './translation';
 
 const LINKS = [
+  { id: 'about', label: { vi: 'Giới thiệu', en: 'About' } },
   { id: 'experience', label: { vi: 'Kinh nghiệm', en: 'Experience' } },
   { id: 'projects', label: { vi: 'Dự án', en: 'Projects' } },
   { id: 'opensource', label: { vi: 'Mã nguồn mở', en: 'Open source' } },
@@ -22,9 +23,26 @@ const LINKS = [
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="skip" href="#experience">{{ t({ vi: 'Tới nội dung', en: 'Skip to content' }) }}</a>
-    <header class="bar">
-      <a class="brand" href="#top">{{ profile.name }}</a>
+    <a class="skip" href="#about">{{ t({ vi: 'Tới nội dung', en: 'Skip to content' }) }}</a>
+    <header class="side" id="top">
+      <div class="identity">
+        <img
+          src="assets/avatar.webp"
+          width="96"
+          height="96"
+          [alt]="t({ vi: 'Ảnh chân dung ', en: 'Portrait of ' }) + profile.name"
+        />
+        <h1>{{ profile.name }}</h1>
+        <p class="role">{{ profile.role }}</p>
+        <p class="place">{{ t(profile.location) }}</p>
+        <p class="actions">
+          <a class="button" [href]="profile.cv" target="_blank" rel="noopener">{{
+            t({ vi: 'Xem CV (PDF)', en: 'View CV (PDF)' })
+          }}</a>
+          <a class="button quiet" [href]="'mailto:' + profile.email">Email</a>
+          <a class="button quiet" [href]="profile.github" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
 
       <nav [attr.aria-label]="t({ vi: 'Các mục', en: 'Sections' })">
         @for (link of links; track link.id) {
@@ -42,7 +60,7 @@ const LINKS = [
           (click)="i18n.toggle()"
           [attr.aria-label]="t({ vi: 'Switch to English', en: 'Chuyển sang tiếng Việt' })"
         >
-          {{ t({ vi: 'EN', en: 'VI' }) }}
+          {{ t({ vi: 'English', en: 'Tiếng Việt' }) }}
         </button>
         <button
           type="button"
@@ -53,7 +71,7 @@ const LINKS = [
               : t({ vi: 'Dùng giao diện tối', en: 'Use dark theme' })
           "
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             @if (theme.isDark()) {
               <circle cx="12" cy="12" r="4.5" fill="currentColor" />
               <path
@@ -77,25 +95,25 @@ export class Header {
   readonly theme = inject(Theme);
   readonly profile = PROFILE;
   readonly links = LINKS;
-  readonly active = signal<string | null>(null);
+  readonly active = signal<string>('about');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const spy = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) this.active.set(entry.target.id);
-            else if (this.active() === entry.target.id) this.active.set(null);
-          }
-        },
-        { rootMargin: '-30% 0px -69% 0px' },
-      );
-      for (const { id } of LINKS) {
-        const section = document.getElementById(id);
-        if (section) spy.observe(section);
-      }
-      destroyRef.onDestroy(() => spy.disconnect());
+      const update = () => this.active.set(this.currentSection());
+      addEventListener('scroll', update, { passive: true });
+      destroyRef.onDestroy(() => removeEventListener('scroll', update));
+      update();
     });
+  }
+
+  /** The last section whose top has passed the upper third of the screen; the final one at the end. */
+  private currentSection(): string {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (atEnd && scrollY > 0) return LINKS[LINKS.length - 1].id;
+    const passed = LINKS.filter(
+      ({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight / 3,
+    );
+    return passed.at(-1)?.id ?? LINKS[0].id;
   }
 }

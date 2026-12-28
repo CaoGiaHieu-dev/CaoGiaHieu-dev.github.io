@@ -6,17 +6,10 @@ import { Translation } from './translation';
   selector: 'app-open-source',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="oss band" id="opensource">
-      <h2>
-        {{
-          t({
-            vi: 'Tác giả package trên pub.dev, có PR trong repo Flutter của Google',
-            en: "Package author on pub.dev, with PRs in Google's Flutter repository",
-          })
-        }}
-      </h2>
+    <section id="opensource">
+      <h2>{{ t({ vi: 'Mã nguồn mở', en: 'Open source' }) }}</h2>
 
-      <div class="packages">
+      <div class="cards">
         @for (pkg of packages; track pkg.name) {
           <article>
             <h3>
@@ -32,20 +25,15 @@ import { Translation } from './translation';
               }
             </p>
             <p>{{ t(pkg.body) }}</p>
-            <div class="install">
-              <code>{{ pkg.install }}</code>
+            <p class="card-actions">
               <button type="button" (click)="copy(pkg.install)">
                 {{
                   copied() === pkg.install
-                    ? t({ vi: 'Đã chép', en: 'Copied' })
-                    : t({ vi: 'Chép', en: 'Copy' })
+                    ? t({ vi: 'Đã chép lệnh', en: 'Command copied' })
+                    : t({ vi: 'Chép lệnh cài', en: 'Copy install command' })
                 }}
               </button>
-            </div>
-            <p>
-              <a [href]="pkg.github" target="_blank" rel="noopener">{{
-                t({ vi: 'Mã nguồn trên GitHub', en: 'Source on GitHub' })
-              }}</a>
+              <a [href]="pkg.github" target="_blank" rel="noopener">GitHub</a>
             </p>
           </article>
         }
@@ -83,7 +71,7 @@ export class OpenSource {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
-      return; // Clipboard blocked: the command stays selectable on the page.
+      return; // Clipboard blocked: the command is on the package's pub.dev page.
     }
     this.copied.set(text);
     setTimeout(() => this.copied.set(''), 2000);

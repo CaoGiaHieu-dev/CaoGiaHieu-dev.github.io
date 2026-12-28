@@ -1,18 +1,20 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Chips } from './chips';
 import { EDUCATION, SKILLS } from './portfolio-data';
 import { Translation } from './translation';
 
 @Component({
   selector: 'app-skills',
+  imports: [Chips],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="skills band" id="skills">
+    <section id="skills">
       <h2>{{ t({ vi: 'Kỹ năng và học vấn', en: 'Skills and education' }) }}</h2>
-      <dl>
+      <dl class="skills">
         @for (skill of skills; track $index) {
           <div>
             <dt>{{ t(skill.group) }}</dt>
-            <dd>{{ skill.items }}</dd>
+            <dd><app-chips [items]="skill.items" /></dd>
           </div>
         }
         <div>
