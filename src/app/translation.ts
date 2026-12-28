@@ -24,8 +24,7 @@ export class Translation {
   readonly t = (text: Localized | string): string =>
     typeof text === 'string' ? text : text[this.lang()];
 
-  toggle(): void {
-    const next: Language = this.lang() === 'vi' ? 'en' : 'vi';
+  use(next: Language): void {
     this.lang.set(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);

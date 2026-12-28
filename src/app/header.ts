@@ -55,13 +55,26 @@ const LINKS = [
       </nav>
 
       <div class="tools">
-        <button
-          type="button"
-          (click)="i18n.toggle()"
-          [attr.aria-label]="t({ vi: 'Switch to English', en: 'Chuyển sang tiếng Việt' })"
-        >
-          {{ t({ vi: 'English', en: 'Tiếng Việt' }) }}
-        </button>
+        <div class="langs" role="group" [attr.aria-label]="t({ vi: 'Ngôn ngữ', en: 'Language' })">
+          <button
+            type="button"
+            lang="vi"
+            aria-label="Tiếng Việt"
+            [attr.aria-pressed]="i18n.lang() === 'vi'"
+            (click)="i18n.use('vi')"
+          >
+            VI
+          </button>
+          <button
+            type="button"
+            lang="en"
+            aria-label="English"
+            [attr.aria-pressed]="i18n.lang() === 'en'"
+            (click)="i18n.use('en')"
+          >
+            EN
+          </button>
+        </div>
         <button
           type="button"
           (click)="theme.toggle()"

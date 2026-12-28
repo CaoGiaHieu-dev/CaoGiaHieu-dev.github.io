@@ -14,7 +14,7 @@ import { Translation } from './translation';
         @for (skill of skills; track $index) {
           <div>
             <dt>{{ t(skill.group) }}</dt>
-            <dd><app-chips [items]="skill.items" /></dd>
+            <dd><app-chips [items]="t(skill.items)" /></dd>
           </div>
         }
         <div>

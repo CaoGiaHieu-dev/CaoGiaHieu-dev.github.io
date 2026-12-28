@@ -392,29 +392,41 @@ export const MERGED_PRS: { count: string; repo: string; url: string; body: Local
   },
 ];
 
-export const SKILLS: { group: Text; items: string }[] = [
+export const SKILLS: { group: Text; items: Text }[] = [
   {
-    group: 'Mobile & Core',
-    items: 'Flutter, Dart, Cross-Platform (iOS, Android, Web, Desktop), SDK & Plugin Development',
+    group: { vi: 'Nền tảng di động', en: 'Mobile & Core' },
+    items: {
+      vi: 'Flutter, Dart, Đa nền tảng (iOS, Android, Web, Desktop), Phát triển SDK & plugin',
+      en: 'Flutter, Dart, Cross-Platform (iOS, Android, Web, Desktop), SDK & Plugin Development',
+    },
   },
   {
-    group: 'State & Architecture',
-    items:
-      'BLoC, Provider, GetX, GetIt/Injectable, Clean Architecture, Modular / Micro-App Architecture, Monorepo (Pub Workspaces), Offline-First',
+    group: { vi: 'State & kiến trúc', en: 'State & Architecture' },
+    items: {
+      vi: 'BLoC, Provider, GetX, GetIt/Injectable, Clean Architecture, Kiến trúc module / micro-app, Monorepo (Pub Workspaces), Offline-first',
+      en: 'BLoC, Provider, GetX, GetIt/Injectable, Clean Architecture, Modular / Micro-App Architecture, Monorepo (Pub Workspaces), Offline-First',
+    },
   },
   {
     group: { vi: 'Bảo mật, thanh toán & giao thức', en: 'Security, payments & protocols' },
-    items:
-      'TLS/SPKI Certificate Pinning, eKYC (OCR & Liveness Detection), RESTful API, gRPC/Protobuf, WebSocket, EMVCo QR, Multi-Chain Wallets (EVM, TRON)',
+    items: {
+      vi: 'Ghim chứng chỉ TLS/SPKI, eKYC (OCR & liveness), RESTful API, gRPC/Protobuf, WebSocket, EMVCo QR, Ví đa chuỗi (EVM, TRON)',
+      en: 'TLS/SPKI Certificate Pinning, eKYC (OCR & Liveness Detection), RESTful API, gRPC/Protobuf, WebSocket, EMVCo QR, Multi-Chain Wallets (EVM, TRON)',
+    },
   },
   {
     group: 'Native & CI/CD',
-    items:
-      'Add-to-App (Android/iOS, FlutterEngine Caching, Method Channels), Google ML Kit, OpenCV, NFC, Google Cast, Agora, PubNub, Git/GitHub, GitHub Actions, Fastlane, Firebase, App Store & Play Store Release',
+    items: {
+      vi: 'Add-to-App (Android/iOS, FlutterEngine caching, Method Channels), Google ML Kit, OpenCV, NFC, Google Cast, Agora, PubNub, Git/GitHub, GitHub Actions, Fastlane, Firebase, Phát hành App Store & Play Store',
+      en: 'Add-to-App (Android/iOS, FlutterEngine Caching, Method Channels), Google ML Kit, OpenCV, NFC, Google Cast, Agora, PubNub, Git/GitHub, GitHub Actions, Fastlane, Firebase, App Store & Play Store Release',
+    },
   },
   {
     group: { vi: 'Phát triển có AI hỗ trợ', en: 'AI-assisted development' },
-    items: 'AI Coding Agents, Vibe Coding / Rapid Prototyping, Spec & Workflow-Driven Development',
+    items: {
+      vi: 'AI coding agent, Vibe coding / dựng prototype nhanh, Phát triển theo spec & workflow',
+      en: 'AI Coding Agents, Vibe Coding / Rapid Prototyping, Spec & Workflow-Driven Development',
+    },
   },
   { group: 'Web & Backend', items: 'Vue.js, JavaScript, PHP (Laravel, CakePHP)' },
 ];

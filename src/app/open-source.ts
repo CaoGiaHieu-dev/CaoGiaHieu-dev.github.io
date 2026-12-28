@@ -16,7 +16,7 @@ import { Translation } from './translation';
               <a [href]="pkg.pub" target="_blank" rel="noopener">{{ pkg.name }}</a>
             </h3>
             <p class="score">
-              <span><b>{{ pkg.points }}</b> pub points</span>
+              <span><b>{{ pkg.points }}</b> {{ t({ vi: 'điểm pub.dev', en: 'pub points' }) }}</span>
               @if (pkg.downloads) {
                 <span
                   ><b>{{ pkg.downloads }}</b>

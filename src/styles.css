@@ -246,8 +246,17 @@ nav a[aria-current]::before {
 }
 .tools {
   display: flex;
-  gap: 4px;
-  margin-left: -12px;
+  gap: 8px;
+}
+.langs {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.tools .langs button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 600;
 }
 .tools button {
   display: grid;
