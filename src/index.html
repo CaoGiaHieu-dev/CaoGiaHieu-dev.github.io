@@ -1,109 +1,79 @@
 <!doctype html>
-<html lang="vi" class="scroll-smooth overflow-x-hidden">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
-  <title>Cao Gia Hiếu – Mobile Developer | Flutter & Dart</title>
+  <title>Cao Gia Hiếu – Mobile Developer, Flutter & Dart</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-  <meta name="theme-color" content="#0c0c0e" id="theme-color-meta">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="author" content="Cao Gia Hiếu">
-  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8eafe">
 
-  <!-- Instant theme initialization to eliminate FOUC -->
+  <!-- Before first paint, so the page never flashes the wrong theme -->
   <script>
-    (function() {
-      try {
-        var stored = localStorage.getItem('portfolio-theme');
-        var theme = stored || 'dark';
-        var root = document.documentElement;
-        if (theme === 'light') {
-          root.classList.add('light');
-          root.classList.remove('dark');
-          root.setAttribute('data-theme', 'light');
-        } else {
-          root.classList.add('dark');
-          root.classList.remove('light');
-          root.setAttribute('data-theme', 'dark');
-        }
-      } catch (e) {
-        document.documentElement.classList.add('dark');
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
 
-  <!-- Primary Meta Description -->
-  <meta name="description" content="Cao Gia Hiếu (@CaoGiaHieu-dev) – Mobile Developer với 5+ năm kinh nghiệm Flutter & Dart (6+ năm phát triển phần mềm) về Fintech, Ví điện tử, eKYC ngân hàng (PGBank & Bac A Bank), Add-to-App và mã nguồn mở pub.dev / flutter/packages.">
+  <meta name="author" content="Cao Gia Hiếu">
+  <meta name="description" content="Cao Gia Hiếu, Mobile Developer tại TP. Hồ Chí Minh: hơn 5 năm Flutter & Dart, làm fintech, ví điện tử, eKYC ngân hàng (PGBank, Bac A Bank), Add-to-App và package mã nguồn mở trên pub.dev.">
+  <link rel="canonical" href="https://caogiahieu-dev.github.io/">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Cao Gia Hiếu">
-  <meta property="og:title" content="Cao Gia Hiếu – Mobile Developer | Flutter & Dart">
-  <meta property="og:description" content="Mobile Developer với 5+ năm kinh nghiệm Flutter & Dart về Fintech, Digital Wallets, Banking eKYC (PGBank & Bac A Bank), Add-to-App, pub.dev và Google flutter/packages.">
-  <meta property="og:image" content="/og-image.svg">
-  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://caogiahieu-dev.github.io/">
+  <meta property="og:title" content="Cao Gia Hiếu – Mobile Developer, Flutter & Dart">
+  <meta property="og:description" content="5+ years of Flutter & Dart across fintech, digital wallets, banking eKYC (PGBank & Bac A Bank), Add-to-App migrations and open-source packages on pub.dev.">
+  <meta property="og:image" content="https://caogiahieu-dev.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cao Gia Hiếu - Mobile Developer">
+  <meta property="og:image:alt" content="Cao Gia Hiếu, Mobile Developer, Flutter & Dart">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:locale:alternate" content="en_US">
-
-  <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@CaoGiaHieu-dev">
-  <meta name="twitter:creator" content="@CaoGiaHieu-dev">
-  <meta name="twitter:title" content="Cao Gia Hiếu – Mobile Developer | Flutter & Dart">
-  <meta name="twitter:description" content="Mobile Developer with 5+ years of Flutter & Dart experience across Fintech, Digital Wallets, Banking eKYC (PGBank & Bac A Bank), Add-to-App, pub.dev and flutter/packages.">
-  <meta name="twitter:image" content="/og-image.svg">
-  <meta name="twitter:image:alt" content="Cao Gia Hiếu - Mobile Developer">
 
-  <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
 
-  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "name": "Cao Gia Hiếu - Mobile Developer",
-    "description": "Mobile Developer with 5+ years of Flutter & Dart experience (6+ years in software development), specializing in cross-platform applications, reusable SDKs, modular architectures, Fintech, Banking eKYC, and open-source Flutter packages.",
     "mainEntity": {
       "@type": "Person",
       "name": "Cao Gia Hiếu",
       "alternateName": "CaoGiaHieu-dev",
       "jobTitle": "Mobile Developer",
+      "worksFor": { "@type": "Organization", "name": "NextSoft Limited" },
       "email": "caogiahieu99@gmail.com",
-      "image": "/assets/avatar.jpg",
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Ton Duc Thang University"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Ho Chi Minh City",
-        "addressCountry": "Vietnam"
-      },
-      "url": "https://github.com/CaoGiaHieu-dev",
+      "image": "https://caogiahieu-dev.github.io/assets/avatar.webp",
+      "url": "https://caogiahieu-dev.github.io/",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ton Duc Thang University" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+      "knowsAbout": ["Flutter", "Dart", "SDK development", "eKYC", "Crypto wallets", "Clean Architecture"],
       "sameAs": [
         "https://github.com/CaoGiaHieu-dev",
-        "https://pub.dev/packages/http_security_pinning",
-        "https://pub.dev/packages/dynamic_logger",
-        "https://www.facebook.com/hieu.shjn/",
-        "https://danhtuongtamquoc.com"
+        "https://www.facebook.com/hieu.shjn/"
       ]
     }
   }
   </script>
 
-  <!-- Editorial Display + Crisp Sans + Mono Fonts (Full Vietnamese Support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="antialiased min-h-screen overflow-x-hidden pb-16 md:pb-0">
+<body>
   <app-root></app-root>
+  <noscript>
+    <p style="padding:16px">
+      Cao Gia Hiếu, Mobile Developer (Flutter &amp; Dart).
+      <a href="assets/CV_Cao_Gia_Hieu_Mobile_Developer.pdf">CV (PDF)</a>,
+      <a href="mailto:caogiahieu99@gmail.com">caogiahieu99@gmail.com</a>,
+      <a href="https://github.com/CaoGiaHieu-dev">GitHub</a>.
+    </p>
+  </noscript>
 </body>
 </html>

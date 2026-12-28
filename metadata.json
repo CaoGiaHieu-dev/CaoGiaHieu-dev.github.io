@@ -1,8 +1,6 @@
 {
-  "name": "Cao Gia Hiếu - Flutter Developer",
-  "description": "Portfolio của Cao Gia Hiếu (@CaoGiaHieu-dev) - Flutter Developer từ Việt Nam, tác giả của dynamic_logger, http_security_pinning, refresh_sticky trên Pub.dev, tác giả flutter-monorepo-codebase và contributor cho Flutter framework.",
+  "name": "Cao Gia Hiếu - Mobile Developer",
+  "description": "Portfolio của Cao Gia Hiếu (@CaoGiaHieu-dev), Mobile Developer Flutter & Dart tại TP. Hồ Chí Minh; tác giả http_security_pinning, dynamic_logger và flutter-monorepo-codebase.",
   "permissions": [],
-  "capabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "capabilities": []
 }

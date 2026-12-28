@@ -1,177 +1,101 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  afterNextRender,
   inject,
   signal,
-  afterNextRender,
-  OnDestroy,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { PortfolioData } from './portfolio-data';
-import { Translation } from './translation';
+import { PROFILE } from './portfolio-data';
 import { Theme } from './theme';
+import { Translation } from './translation';
+
+const LINKS = [
+  { id: 'experience', label: { vi: 'Kinh nghiệm', en: 'Experience' } },
+  { id: 'projects', label: { vi: 'Dự án', en: 'Projects' } },
+  { id: 'opensource', label: { vi: 'Mã nguồn mở', en: 'Open source' } },
+  { id: 'skills', label: { vi: 'Kỹ năng', en: 'Skills' } },
+  { id: 'contact', label: { vi: 'Liên hệ', en: 'Contact' } },
+];
 
 @Component({
   selector: 'app-header',
-  imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#f6f5f0]/92 dark:bg-[#0c0c0e]/92 backdrop-blur-md border-b border-stone-300/80 dark:border-zinc-800/90 transition-colors duration-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 md:gap-8">
+    <a class="skip" href="#experience">{{ t({ vi: 'Tới nội dung', en: 'Skip to content' }) }}</a>
+    <header class="bar">
+      <a class="brand" href="#top">{{ profile.name }}</a>
 
-        <!-- Zone 1: Single-Line Brand Wordmark -->
-        <a
-          href="#"
-          class="font-display text-base sm:text-lg font-extrabold tracking-tight text-stone-950 dark:text-stone-50 hover:text-blue-700 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
+      <nav [attr.aria-label]="t({ vi: 'Các mục', en: 'Sections' })">
+        @for (link of links; track link.id) {
+          <a
+            [href]="'#' + link.id"
+            [attr.aria-current]="active() === link.id ? 'location' : null"
+            >{{ t(link.label) }}</a
+          >
+        }
+      </nav>
+
+      <div class="tools">
+        <button
+          type="button"
+          (click)="i18n.toggle()"
+          [attr.aria-label]="t({ vi: 'Switch to English', en: 'Chuyển sang tiếng Việt' })"
         >
-          {{ data.profile.name }}
-        </a>
-
-        <!-- Zone 2: Clean Single-Line Nav Links (Matching Exact CV Flow) -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm whitespace-nowrap" aria-label="Primary">
-          <a
-            href="#skills"
-            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('skills')"
-          >
-            {{ i18n.t().nav.skills }}
-            @if (activeSection() === 'skills') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-sky-400"></span>
-            }
-          </a>
-          <a
-            href="#experience"
-            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('experience')"
-          >
-            {{ i18n.t().nav.experience }}
-            @if (activeSection() === 'experience') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-sky-400"></span>
-            }
-          </a>
-          <a
-            href="#projects"
-            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('projects')"
-          >
-            {{ i18n.t().nav.projects }}
-            @if (activeSection() === 'projects') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-sky-400"></span>
-            }
-          </a>
-          <a
-            href="#opensource"
-            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('opensource')"
-          >
-            {{ i18n.t().nav.openSource }}
-            @if (activeSection() === 'opensource') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-sky-400"></span>
-            }
-          </a>
-          <a
-            href="#contact"
-            [class]="'py-1.5 transition-colors relative whitespace-nowrap shrink-0 ' + navLinkClass('contact')"
-          >
-            {{ i18n.t().nav.contact }}
-            @if (activeSection() === 'contact') {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-700 dark:bg-sky-400"></span>
-            }
-          </a>
-        </nav>
-
-        <!-- Zone 3: Theme, Language & Primary Resume Action -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            (click)="theme.toggle()"
-            [title]="theme.isDark() ? i18n.t().theme.switchToLight : i18n.t().theme.switchToDark"
-            [attr.aria-label]="theme.isDark() ? i18n.t().theme.switchToLight : i18n.t().theme.switchToDark"
-            class="h-9 w-9 rounded-lg flex items-center justify-center text-stone-600 dark:text-zinc-400 hover:text-stone-950 dark:hover:text-stone-50 hover:bg-stone-200/80 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
-          >
+          {{ t({ vi: 'EN', en: 'VI' }) }}
+        </button>
+        <button
+          type="button"
+          (click)="theme.toggle()"
+          [attr.aria-label]="
+            theme.isDark()
+              ? t({ vi: 'Dùng giao diện sáng', en: 'Use light theme' })
+              : t({ vi: 'Dùng giao diện tối', en: 'Use dark theme' })
+          "
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             @if (theme.isDark()) {
-              <mat-icon class="text-lg leading-none text-amber-400">light_mode</mat-icon>
+              <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+              <path
+                d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
             } @else {
-              <mat-icon class="text-lg leading-none text-stone-700">dark_mode</mat-icon>
+              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" />
             }
-          </button>
-
-          <button
-            type="button"
-            (click)="toggleLanguage()"
-            [title]="i18n.lang() === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
-            [attr.aria-label]="i18n.lang() === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'"
-            class="h-9 px-2.5 rounded-lg text-xs font-mono font-semibold text-stone-700 dark:text-zinc-300 hover:text-stone-950 dark:hover:text-stone-50 hover:bg-stone-200/80 dark:hover:bg-zinc-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {{ i18n.lang().toUpperCase() }}
-          </button>
-
-          <a
-            [href]="data.profile.cvUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg bg-stone-950 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-stone-50 dark:text-stone-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-          >
-            <mat-icon class="text-sm leading-none">description</mat-icon>
-            <span>{{ i18n.t().nav.downloadCv }}</span>
-          </a>
-        </div>
-
+          </svg>
+        </button>
       </div>
     </header>
   `,
 })
-export class Header implements OnDestroy {
-  readonly data = inject(PortfolioData);
+export class Header {
   readonly i18n = inject(Translation);
+  readonly t = this.i18n.t;
   readonly theme = inject(Theme);
-  readonly activeSection = signal<string>('skills');
-
-  private observer: IntersectionObserver | null = null;
+  readonly profile = PROFILE;
+  readonly links = LINKS;
+  readonly active = signal<string | null>(null);
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      this.initScrollSpy();
-    });
-  }
-
-  toggleLanguage(): void {
-    const nextLang = this.i18n.lang() === 'vi' ? 'en' : 'vi';
-    this.i18n.setLang(nextLang);
-  }
-
-  navLinkClass(section: string): string {
-    return this.activeSection() === section
-      ? 'text-stone-950 dark:text-stone-50 font-semibold'
-      : 'text-stone-600 dark:text-zinc-400 hover:text-stone-950 dark:hover:text-stone-100 font-medium';
-  }
-
-  private initScrollSpy(): void {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
-
-    const sectionIds = ['skills', 'experience', 'projects', 'opensource', 'contact'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            this.activeSection.set(entry.target.id);
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) this.active.set(entry.target.id);
+            else if (this.active() === entry.target.id) this.active.set(null);
           }
-        });
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
+        },
+        { rootMargin: '-30% 0px -69% 0px' },
+      );
+      for (const { id } of LINKS) {
+        const section = document.getElementById(id);
+        if (section) spy.observe(section);
       }
-    );
-
-    elements.forEach((el) => this.observer?.observe(el));
-  }
-
-  ngOnDestroy(): void {
-    if (this.observer) {
-      this.observer.disconnect();
-    }
+      destroyRef.onDestroy(() => spy.disconnect());
+    });
   }
 }
