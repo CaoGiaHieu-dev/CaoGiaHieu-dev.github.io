@@ -1,4 +1,4 @@
-# Cao Gia Hiếu – Mobile Developer
+# Cao Gia Hiếu – Senior Flutter Developer
 
 Trang portfolio cá nhân, nội dung lấy từ CV: **<https://caogiahieu-dev.github.io>**
 

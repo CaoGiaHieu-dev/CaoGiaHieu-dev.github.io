@@ -24,19 +24,19 @@ export interface ClientProject {
 
 export const PROFILE = {
   name: 'Cao Gia Hiếu',
-  role: 'Mobile Developer',
+  role: 'Senior Flutter Developer',
   location: { vi: 'TP. Hồ Chí Minh, Việt Nam', en: 'Ho Chi Minh City, Vietnam' },
   email: 'caogiahieu99@gmail.com',
   github: 'https://github.com/CaoGiaHieu-dev',
   facebook: 'https://www.facebook.com/hieu.shjn/',
   cv: 'assets/CV_Cao_Gia_Hieu_Mobile_Developer.pdf',
   lead: {
-    vi: 'Hơn 5 năm làm Flutter & Dart, hơn 6 năm phát triển phần mềm, chuyên về ứng dụng đa nền tảng, SDK tái sử dụng và kiến trúc module.',
-    en: '5+ years of Flutter & Dart and 6+ years in software development, specializing in cross-platform applications, reusable SDKs and modular architectures.',
+    vi: 'Hơn 5 năm làm Flutter & Dart, hơn 6 năm phát triển phần mềm, chuyên về ví điện tử, eKYC ngân hàng và ứng dụng giao dịch crypto.',
+    en: '5+ years of Flutter & Dart and 6+ years in software development, building digital wallets, banking eKYC and crypto trading apps.',
   },
   summary: {
-    vi: 'Đã đưa sản phẩm ra thực tế trong mảng fintech, ví điện tử, eKYC ngân hàng (PGBank và Bac A Bank) và chuyển đổi Add-to-App. Có kinh nghiệm hướng dẫn kỹ sư, dùng quy trình phát triển có AI hỗ trợ để bàn giao nhanh hơn, và là tác giả package trên pub.dev, có đóng góp vào flutter/packages của Google.',
-    en: "Proven delivery across fintech, digital wallets, banking eKYC (deployed to PGBank & Bac A Bank) and Add-to-App migrations. Experienced in mentoring engineers, using AI-assisted workflows to accelerate delivery, and authoring open-source Flutter packages on pub.dev and contributing to Google's official flutter/packages.",
+    vi: 'Đã phát triển SDK eKYC nội bộ đang chạy thật tại PGBank và Bac A Bank. Tự viết plugin native bằng Java/Kotlin và Swift/Objective-C, hướng dẫn kỹ sư junior, và là tác giả các package có kiểm thử đầy đủ trên pub.dev.',
+    en: 'Developed an in-house eKYC SDK running in production at PGBank & Bac A Bank. Writes native plugins in Java/Kotlin and Swift/Objective-C, mentors junior engineers, and authors well-tested packages on pub.dev.',
   },
 };
 
@@ -286,8 +286,8 @@ export const GAME = {
   },
   period: { vi: 'Dự án cá nhân, 2026 – nay', en: 'Personal project, 2026 – Present' },
   body: {
-    vi: 'Game hành động vượt ải co-op đề tài Tam Quốc chạy ngay trên trình duyệt. Tự xây và phát hành từ đầu đến cuối bằng AI coding agent và quy trình prompt-driven.',
-    en: 'A live browser-based Three Kingdoms co-op action stage-clearing game, independently built and launched end-to-end using AI coding agents and rapid prompt-driven workflows.',
+    vi: 'Game hành động vượt ải co-op đề tài Tam Quốc chạy ngay trên trình duyệt. Tự xây và phát hành từ đầu đến cuối bằng AI coding agent.',
+    en: 'A live browser-based Three Kingdoms co-op action stage-clearing game, independently built and launched end-to-end using AI coding agents.',
   },
 };
 
@@ -341,8 +341,8 @@ export const PACKAGES = [
     points: '160/160',
     downloads: '1.9k+',
     body: {
-      vi: 'HttpClient bảo mật mặc định cho Flutter/Dart: ghim chứng chỉ TLS bằng SPKI SHA-256 (dio/http), hỗ trợ iOS SPM và xác thực payload Ed25519 cho Web/WASM.',
-      en: 'Secure-by-default Flutter/Dart HttpClient with TLS SPKI SHA-256 certificate pinning (dio/http), iOS SPM support, and Ed25519 payload verification for Web/WASM.',
+      vi: 'HttpClient bảo mật mặc định cho Flutter/Dart: ghim chứng chỉ TLS bằng SPKI SHA-256 (dio/http), có code native Android (Java) và iOS (Objective-C), xác thực phản hồi bằng Ed25519 trên Web. Hơn 170 test Dart cùng test native.',
+      en: 'Secure-by-default Flutter/Dart HttpClient with TLS SPKI SHA-256 certificate pinning (dio/http), with native Android (Java) and iOS (Objective-C) code and Ed25519 response verification for Web. Covered by 170+ Dart tests plus native tests.',
     },
     install: 'flutter pub add http_security_pinning',
     pub: 'https://pub.dev/packages/http_security_pinning',
@@ -353,8 +353,8 @@ export const PACKAGES = [
     points: '160/160',
     downloads: '',
     body: {
-      vi: 'Logger có cấu trúc, gọn nhẹ cho Dart/Flutter: màu ANSI theo mức độ, kiểm soát cắt ngắn nội dung và đặt lại trạng thái tách biệt cho từng test.',
-      en: 'Lightweight structured logger for Dart/Flutter with ANSI severity formatting, truncation controls, and test-isolated state reset.',
+      vi: 'Logger có cấu trúc, gọn nhẹ cho Dart/Flutter: màu ANSI theo mức độ, kiểm soát cắt ngắn nội dung và hơn 70 test.',
+      en: 'Lightweight structured logger for Dart/Flutter with ANSI severity formatting, truncation controls, and 70+ tests.',
     },
     install: 'flutter pub add dynamic_logger',
     pub: 'https://pub.dev/packages/dynamic_logger',
@@ -366,8 +366,8 @@ export const MONOREPO = {
   name: 'flutter-monorepo-codebase',
   url: 'https://github.com/CaoGiaHieu-dev/flutter-monorepo-codebase',
   body: {
-    vi: 'Template Flutter monorepo theo Clean Architecture cho 6 nền tảng, sẵn sàng cho production, dựng bằng Dart Pub Workspaces và Dependency Injection.',
-    en: 'Production-ready 6-platform Clean Architecture Flutter monorepo template built with Dart Pub Workspaces and Dependency Injection.',
+    vi: 'Template Flutter monorepo theo Clean Architecture cho 6 nền tảng, sẵn sàng cho production, dựng bằng Dart Pub Workspaces và Dependency Injection, có hơn 1.500 test tự động và CI bằng GitHub Actions.',
+    en: 'Production-ready 6-platform Clean Architecture Flutter monorepo template built with Dart Pub Workspaces and Dependency Injection, with 1,500+ automated tests and GitHub Actions CI.',
   },
 };
 
@@ -396,8 +396,15 @@ export const SKILLS: { group: Text; items: Text }[] = [
   {
     group: { vi: 'Nền tảng di động', en: 'Mobile & Core' },
     items: {
-      vi: 'Flutter, Dart, Đa nền tảng (iOS, Android, Web, Desktop), Phát triển SDK & plugin',
-      en: 'Flutter, Dart, Cross-Platform (iOS, Android, Web, Desktop), SDK & Plugin Development',
+      vi: 'Flutter, Dart, Đa nền tảng (iOS, Android, Web, Desktop), Phát triển SDK & plugin, Add-to-App',
+      en: 'Flutter, Dart, Cross-Platform (iOS, Android, Web, Desktop), SDK & Plugin Development, Add-to-App',
+    },
+  },
+  {
+    group: { vi: 'Native', en: 'Native' },
+    items: {
+      vi: 'Java/Kotlin, Swift/Objective-C, Method Channels, FlutterEngine caching, Google ML Kit, OpenCV, NFC, Google Cast',
+      en: 'Java/Kotlin, Swift/Objective-C, Method Channels, FlutterEngine Caching, Google ML Kit, OpenCV, NFC, Google Cast',
     },
   },
   {
@@ -408,27 +415,47 @@ export const SKILLS: { group: Text; items: Text }[] = [
     },
   },
   {
-    group: { vi: 'Bảo mật, thanh toán & giao thức', en: 'Security, payments & protocols' },
+    group: { vi: 'Bảo mật', en: 'Security' },
     items: {
-      vi: 'Ghim chứng chỉ TLS/SPKI, eKYC (OCR & liveness), RESTful API, gRPC/Protobuf, WebSocket, EMVCo QR, Ví đa chuỗi (EVM, TRON)',
-      en: 'TLS/SPKI Certificate Pinning, eKYC (OCR & Liveness Detection), RESTful API, gRPC/Protobuf, WebSocket, EMVCo QR, Multi-Chain Wallets (EVM, TRON)',
+      vi: 'Ghim chứng chỉ TLS/SPKI, Lưu trữ an toàn (Keychain/Keystore), Phát hiện root/jailbreak, eKYC (OCR & liveness)',
+      en: 'TLS/SPKI Certificate Pinning, Secure Storage (Keychain/Keystore), Root/Jailbreak Detection, eKYC (OCR & Liveness Detection)',
     },
   },
   {
-    group: 'Native & CI/CD',
+    group: { vi: 'Thanh toán & kết nối', en: 'Payments & Networking' },
     items: {
-      vi: 'Add-to-App (Android/iOS, FlutterEngine caching, Method Channels), Google ML Kit, OpenCV, NFC, Google Cast, Agora, PubNub, Git/GitHub, GitHub Actions, Fastlane, Firebase, Phát hành App Store & Play Store',
-      en: 'Add-to-App (Android/iOS, FlutterEngine Caching, Method Channels), Google ML Kit, OpenCV, NFC, Google Cast, Agora, PubNub, Git/GitHub, GitHub Actions, Fastlane, Firebase, App Store & Play Store Release',
+      vi: 'EMVCo QR, Ví đa chuỗi (EVM, TRON), RESTful API, gRPC/Protobuf, WebSocket, Agora, PubNub',
+      en: 'EMVCo QR, Multi-Chain Wallets (EVM, TRON), RESTful API, gRPC/Protobuf, WebSocket, Agora, PubNub',
     },
   },
   {
-    group: { vi: 'Phát triển có AI hỗ trợ', en: 'AI-assisted development' },
+    group: { vi: 'Kiểm thử & phát hành', en: 'Testing & Delivery' },
     items: {
-      vi: 'AI coding agent, Vibe coding / dựng prototype nhanh, Phát triển theo spec & workflow',
-      en: 'AI Coding Agents, Vibe Coding / Rapid Prototyping, Spec & Workflow-Driven Development',
+      vi: 'Unit & integration test (mã nguồn mở), GitHub Actions, Fastlane, Firebase, Phát hành App Store & Play Store, Git/GitHub',
+      en: 'Unit & Integration Tests (open source), GitHub Actions, Fastlane, Firebase, App Store & Play Store Release, Git/GitHub',
     },
   },
-  { group: 'Web & Backend', items: 'Vue.js, JavaScript, PHP (Laravel, CakePHP)' },
+  {
+    group: { vi: 'Phát triển có AI hỗ trợ', en: 'AI-Assisted Development' },
+    items: {
+      vi: 'AI coding agent, Dựng prototype nhanh, Phát triển theo spec & workflow',
+      en: 'AI Coding Agents, Rapid Prototyping, Spec & Workflow-Driven Development',
+    },
+  },
+  {
+    group: { vi: 'Web & Backend', en: 'Web & Backend' },
+    items: {
+      vi: 'Vue.js, JavaScript, PHP (Laravel, CakePHP)',
+      en: 'Vue.js, JavaScript, PHP (Laravel, CakePHP)',
+    },
+  },
+  {
+    group: { vi: 'Ngôn ngữ', en: 'Languages' },
+    items: {
+      vi: 'Tiếng Việt (bản ngữ), Tiếng Anh (đọc viết kỹ thuật)',
+      en: 'Vietnamese (native), English (technical reading & writing)',
+    },
+  },
 ];
 
 export const EDUCATION = {
